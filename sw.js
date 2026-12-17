@@ -1,4 +1,4 @@
-const CACHE = "openmura-v23.0.7";
+const CACHE = "openmura-v23.0.8";
 const CORE = [
   "./",
   "./index.html",
@@ -69,17 +69,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: cache first, then network and store successful responses.
+  // Static assets: stale-while-revalidate. Serve the cache immediately,
+  // but always fetch the latest in the background so updates land on the
+  // next visit even if the cache name was not bumped.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
-        }
-        return response;
-      });
+    caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(request);
+      const network = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            event.waitUntil(cache.put(request, response.clone()));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      event.waitUntil(network.catch(() => {}));
+      return cached || network;
     })
   );
 });
