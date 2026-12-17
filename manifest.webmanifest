@@ -1,0 +1,33 @@
+{
+  "name": "OPENMURA+",
+  "short_name": "オープン村",
+  "description": "年齢を問わず参加できるオープンチャット「オープン村」のホームページです。2027年3月再始動予定。",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dcebf5",
+  "theme_color": "#7fb3d5",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
